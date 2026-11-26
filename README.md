@@ -2,7 +2,7 @@
 
 [Context Length](2026/november/context-length.md)
 
-A short story about a sick woman waking up on Christmas, a language model and a BMI.
+What would it be like, if remembering like an LLM were an improvement?
 
 ----
 
