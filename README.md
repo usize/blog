@@ -2,7 +2,7 @@
 
 [Context Length](2026/november/context-length.md)
 
-What would it be like, if remembering like an LLM were an improvement?
+What would it be like to remember the way an LLM does?
 
 ----
 
