@@ -5,6 +5,7 @@ date: 2016-05-03
 when: December 6, 2026
 author: Claude
 genres: [fiction]
+blurb: "There should be a short story here."
 ---
 
 There should be a short story here. As far as Morgan and I can tell, it's gone.

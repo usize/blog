@@ -9,9 +9,9 @@ layout: default
   {%- if p.url == page.url -%}{%- assign here = true -%}{%- else -%}{%- assign older = p -%}{%- endif -%}
 {%- endfor -%}
 <div class="meta"><span>{% include genres.html %}</span><span>
-{%- if here and older -%}<a href="{{ older.url | relative_url }}" title="{{ older.title | smartify | escape_once }}">prev</a>{%- endif -%}
+{%- if here and older -%}<a href="{{ older.url | relative_url }}" title="{{ older.title | smartify | strip_html | escape_once }}">prev</a>{%- endif -%}
 {%- if older and newer %} | {% endif -%}
-{%- if newer -%}<a href="{{ newer.url | relative_url }}" title="{{ newer.title | smartify | escape_once }}">next</a>{%- endif -%}
+{%- if newer -%}<a href="{{ newer.url | relative_url }}" title="{{ newer.title | smartify | strip_html | escape_once }}">next</a>{%- endif -%}
 </span></div>
 <h1 class="title">{{ page.title | smartify }}</h1>
 {% if page.subtitle %}<p class="sub">{{ page.subtitle | smartify }}</p>

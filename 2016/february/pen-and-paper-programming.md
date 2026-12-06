@@ -3,6 +3,7 @@ layout: post
 title: "Pen and Paper Programming"
 date: 2016-02-22
 genres: [computers]
+blurb: "This is an open field west of a lexer, with a boarded front door."
 foot: "Ten years later: <a href=\"../../2026/june/getting-paid-to-sit-and-think\">Getting Paid to Sit and Think</a>"
 ---
 

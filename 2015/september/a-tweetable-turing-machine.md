@@ -3,6 +3,7 @@ layout: post
 title: "A Tweetable Turing Machine"
 date: 2015-09-16
 genres: [computers]
+blurb: "Sure enough, it works!"
 foot: "The gist, and a GIF that went with this post, are gone."
 ---
 

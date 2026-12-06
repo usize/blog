@@ -1,7 +1,7 @@
 ---
 layout: default
 ---
-{%- assign genres = "fiction,essay,AI,computers,talks" | split: "," -%}
+{%- assign genres = "fiction,poetry,essay,AI,computers,talks" | split: "," -%}
 {%- comment -%} sort_natural compares dates as text. GitHub's `sort` stops the build if only some of them have a time. {%- endcomment -%}
 {%- assign all = site.pages | where_exp: "p", "p.date" | concat: site.data.lost | sort_natural: "date" | reverse -%}
 {%- assign drafts = all | where_exp: "p", "p.draft" -%}
@@ -12,7 +12,7 @@ layout: default
 {% if year.name == "2016" -%}
 <a class="loop" href="{{ '/2026/december/my-favorite-basic-program' | relative_url }}" title="An empty loop: how you wait in BASIC" data-rows="9" data-seconds="2.4"><span>[ FOR Y=2016 TO 2025 : NEXT Y ]</span></a>
 {% endif -%}
-<section{% if year.name < "2017" %} class="old"{% endif %}>
+<section>
 <h2 class="year"><b>\</b> {{ year.name }} <b>\</b> <em>{{ site.data.years[year.name] }}</em></h2>
 {% for post in year.items %}{% include entry.html %}
 {% endfor -%}

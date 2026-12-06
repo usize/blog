@@ -3,6 +3,7 @@ layout: post
 title: "Free Will In a Clockwork Universe ?"
 date: 2016-03-20
 genres: [essay]
+blurb: "Daniel Dennett, the Game of Life, and Rush."
 foot: "The copy of Dennett's talk that was first linked here is gone, so in 2026 Claude swapped in the Skeptics Society's own and changed the time in note 2 to match."
 ---
 

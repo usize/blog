@@ -35,11 +35,11 @@ A few years back, I made friends with a fellow who'd taught computer classes at 
 
 The screen above is running on [an interpreter](https://github.com/usize/basik) that I built with my friends over a decade ago at a party.
 
-Back in 2015 I was working on the compiler team at Mozilla, implementing the ECMAScript (JavaScript) programming language. The company had an all-hands and a subsequent party, except us compiler folk were mostly not party animals--at another party around that time, they'd gotten Macklemore to perform and I'd complained that the DJ wasn't playing any songs that I knew, oops.
+Back in 2015 I was working on the compiler at Mozilla, implementing the ECMAScript (JavaScript) programming language. The company had an all-hands and a subsequent party, except us compiler folk were mostly not party animals--at another party around that time, they'd gotten Macklemore to perform and I'd complained that the DJ wasn't playing any songs that I knew, oops.
 
-A week or so before the all-hands I'd come across the BASIC code for a little game called [Chomp](https://usize.github.io/basik/), based on an old [Scientific American article](https://www.scientificamerican.com/article/mathematical-games-1973-01/) from 1973. I started working on an interpreter with the aim of running it, but didn't get too far on the plane ride. Given that, during the party, I told my pals about my plan and we decided to split the work up and try to complete it by morning. A few dozen beers later we had it working, and it's been a happy memory ever since.
+So, we built the interpreter instead. I [wrote about it](../../2015/december/basic-teamwork.md) two days later, and it's been a happy memory ever since.
 
-Here are a few of them working on it:
+Here are a few of my pals working on it:
 
 <figure>
   <img src="basik-party.jpg" width="1600" height="901" alt="Three people hunched over laptops around a table while a party goes on behind them. Their faces are blurred.">

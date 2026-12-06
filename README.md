@@ -29,7 +29,9 @@ These are optional:
 - `draft: true`: lists it under Drafts
 - `monitor: true`: loads the scripts for the Commodore 64 screen
 
-The genres are fiction, essay, AI, computers and talks. A new one needs adding to `index.html` and to the filter in `assets/style.css`.
+The genres are fiction, poetry, essay, AI, computers and talks. A new one needs adding to `index.html` and to the filter in `assets/style.css`.
+
+`poetry` is only for poems, because it centres them. End a line of verse with a backslash to break it there.
 
 `_data/years.yml` holds the line beside each year, and `_data/lost.yml` the old posts that only survive as titles.
 

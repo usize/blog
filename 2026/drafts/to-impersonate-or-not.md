@@ -22,12 +22,22 @@ Directionally, it's very clear that when a user grants access to an agent that r
 Minimally:
 
 1. Distinct Agent identity.
-2. Integreated with a secure token service.
+2. Integrated with a secure token service.
 3. Integrated with some policy engine.
 
 All so that you can initiate a flow that looks like:
 
-<claude: generate some JWT claims with an act audience sub etc... capturing the token being minted for a user -> agent -> resource>
+```
+alice -> agent-bar -> resource-foo
+
+{
+  "iss": "https://tokens.example.com",
+  "sub": "alice",
+  "act": { "sub": "agent-bar" },
+  "aud": "resource-foo",
+  "exp": 1768953600
+}
+```
 
 When instead you could simply either:
 
@@ -40,11 +50,11 @@ And actually, this can be fine.
 
 Christian Posta wrote a nice article about just that. He says:
 
-    “The most practical approach right now is to stay within a single system. Let the agent inherit the user’s credentials and work inside familiar guardrails.”
-
-    “You might have a marketing agent that uses Sarah’s Salesforce token to pull leads, her HubSpot credentials to run a campaign, and her Google Analytics access to generate a report.
-
-    Yes, it’s still credential sprawl. But it works. And it delivers immediate value while respecting existing auth boundaries.”
+> “The most practical approach right now is to stay within a single system. Let the agent inherit the user’s credentials and work inside familiar guardrails.”
+>
+> “You might have a marketing agent that uses Sarah’s Salesforce token to pull leads, her HubSpot credentials to run a campaign, and her Google Analytics access to generate a report.
+>
+> Yes, it’s still credential sprawl. But it works. And it delivers immediate value while respecting existing auth boundaries.”
 
 - source: [https://blog.christianposta.com/cracks-in-our-identity-foundations/](https://blog.christianposta.com/cracks-in-our-identity-foundations/)
 
