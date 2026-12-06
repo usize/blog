@@ -1,11 +1,10 @@
 ---
-layout: default
-title: "The best projects"
+layout: post
+title: "The Best Projects"
+date: 2026-01-22
+genres: [essay]
+blurb: "“...are ones where you'd be happy if you found out that somebody had already done it.”"
 ---
-
-# The best projects 
-
-#### [usize](https://github.com/usize) Feb 2026
 
 I'm a sucker for frameworks. Not UI frameworks, decision frameworks. Guidelines, north stars, decision trees... you name it--and the simpler, the better.
 

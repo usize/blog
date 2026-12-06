@@ -1,15 +1,15 @@
 ---
-layout: default
+layout: post
 title: "Can Claude Play Ultima Online?"
+subtitle: "Yes, but it needs a better architecture.."
+date: 2026-03-15
+genres: [AI, computers]
 ---
-
-# Can Claude Play Ultima Online? 
-### Yes, but it needs a better architecture..
-
 
 <img src="first-login.gif" alt="Claude commenting on the UI" style="width: 100%;">
 
 *skip to the code: [here](https://github.com/usize/ClassicUO/tree/ai_sandbox)*
+{: .note}
 
 ## Part One: Motivation
 

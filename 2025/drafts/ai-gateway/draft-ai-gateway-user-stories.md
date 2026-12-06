@@ -1,9 +1,12 @@
 ---
-layout: default
-title: "AI Gateway User Stories Draft"
+layout: post
+title: "AI Gateway User Stories"
+date: 2025-11-06
+when: November 2025, abandoned
+blurb: "Abandoned approach: <a href=\"https://github.com/kubernetes-sigs/wg-ai-gateway/pull/16\">PR instead</a>"
+draft: true
+abandoned: true
 ---
-
-# AI Gateway User Stories Draft
 
 Below I have a hypothetical architecture for an Egress Gateway which allows for network policies at three different scopes: Gateway (global), Backend (per FQDN), Route (per HTTP/GRPCRoute).
 

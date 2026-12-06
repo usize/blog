@@ -1,343 +1,181 @@
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Press+Start+2P&family=Share+Tech+Mono&display=swap");
-
+@font-face { font-family: "Sorts Mill Goudy"; src: url(fonts/sorts-mill-goudy.woff2) format("woff2"); unicode-range: U+0-21, U+23-10FFFF; font-display: swap; }
+@font-face { font-family: "Libre Caslon Text"; src: url(fonts/libre-caslon-text.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Libre Caslon Text"; font-style: italic; src: url(fonts/libre-caslon-text-italic.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Libre Caslon Text"; font-weight: 700; src: url(fonts/libre-caslon-text-bold.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Press Start 2P"; src: url(fonts/press-start-2p.woff2) format("woff2"); font-display: block; }
 :root {
-  --page-bg: #fafafa;
-  --text: #333;
-  --muted: #777;
-  --accent: #1a6fb5;
-  --accent-hover: #0e4f82;
-  --heading: #222;
-  --border: #ddd;
-  --code-bg: #f0f0f0;
+  --paper: #fff; --ink: #3a3a3a; --strong: #222; --soft: #6b6b6b; --hair: #444; --faint: #ddd; --violet: #6c5eb5; --wash: #f7f6fb;
+  --display: "Big Caslon", "Sorts Mill Goudy", "Book Antiqua", Palatino, Georgia, serif;
+  --text: "Libre Caslon Text", "Book Antiqua", Palatino, Georgia, serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
 }
-
-* {
-  box-sizing: border-box;
+/* dark mode: charcoal and off-white, with the purple kept for small things */
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #1a1a1b; --ink: #d4d2ce; --strong: #f1efeb; --soft: #a6a39e; --hair: #5b5957; --faint: #353436; --violet: #aba2d8; --wash: #252526; }
 }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16.5px/1.7 var(--text); }
+main { max-width: 640px; margin: 0 auto; padding: 2.25rem 0 3.5rem; }
+p { margin: 0 0 1rem; text-wrap: pretty; }
+a { color: inherit; text-decoration: underline; text-decoration-color: var(--violet); text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:hover { color: var(--violet); }
+a:focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; }
+::selection { background: var(--violet); color: var(--paper); }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: var(--page-bg);
-  color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  font-size: 17px;
-  line-height: 1.6;
-  display: flex;
-  justify-content: center;
-  padding: 2.5rem 1.5rem 3rem;
+/* masthead */
+.mast { text-align: center; }
+.mast .name { font: 400 clamp(1.95rem, 6vw, 2.65rem)/1.2 var(--display); color: var(--strong); margin: 0 0 .7rem; }
+.mast .name span { white-space: nowrap; }
+.mast .name i { font-style: normal; letter-spacing: -.09em; margin-right: .09em; }
+.mast .name a { text-decoration: none; color: inherit; }
+.mast nav { border: solid var(--hair); border-width: 1px 0; padding: .2rem 0 .35rem; font: 1.75rem/1.25 var(--display); color: var(--violet); }
+.mast nav a { color: var(--strong); text-decoration: none; }
+.mast nav a:hover { color: var(--violet); }
+.small .name { font-size: clamp(1.6rem, 5vw, 2rem); margin-bottom: .5rem; }
+.small nav { font-size: 1.4rem; }
+
+.intro { margin: 1.7rem 0 0; font-size: 1.06rem; }
+.intro::first-letter { font: 400 4.05rem/.74 var(--display); color: var(--violet); float: left; padding: .4rem .3rem 0 0; }
+
+.hello { margin: 3.1rem 0 0; text-align: center; text-wrap: balance; font-size: 1.22rem; line-height: 1.5; color: var(--strong); }
+.hello::first-letter { font: 400 3.5rem/0 var(--display); color: var(--violet); margin-right: -.03em; }
+
+/* genres: #fiction in the address shows only the fiction */
+.genres { margin: 2.2rem 0 0; text-align: center; font: italic .95rem/1.6 var(--text); color: var(--soft); }
+.genres a { text-decoration: none; scroll-margin-top: 100vh; }
+.genres a:hover { color: var(--violet); }
+.genres a:target { color: var(--violet); text-decoration: underline; }
+.genres .all { display: none; }
+main:has(.genres a:target) .all { display: inline; } main:has(.genres a:target) .all::after { content: " /"; display: inline-block; white-space: pre; }
+main:has(.genres a:target) .loop { display: none; }
+.genres + section h2.year { margin-top: 2rem; }
+main:has(#fiction:target) section:not(:has(.fiction)), main:has(#fiction:target) article:not(.fiction),
+main:has(#essay:target) section:not(:has(.essay)), main:has(#essay:target) article:not(.essay),
+main:has(#AI:target) section:not(:has(.AI)), main:has(#AI:target) article:not(.AI),
+main:has(#computers:target) section:not(:has(.computers)), main:has(#computers:target) article:not(.computers),
+main:has(#talks:target) section:not(:has(.talks)), main:has(#talks:target) article:not(.talks) { display: none; }
+.tags { font: italic .85rem/1 var(--text); color: var(--soft); white-space: nowrap; margin-left: .3rem; }
+.tags a { text-decoration: none; }
+.tags a:hover { color: var(--violet); }
+
+/* the list */
+h2.year { font: 400 2rem/1.2 var(--display); color: var(--strong); margin: 3.1rem 0 1.35rem; }
+h2.year b { font-weight: 400; color: var(--violet); }
+h2.year em { font: italic 1.05rem/1 var(--text); color: var(--soft); margin-left: .3rem; }
+.e { margin: 0 0 1.45rem; }
+.e h3 { font: 400 1.5rem/1.25 var(--display); margin: 0 0 .1rem; color: var(--strong); text-wrap: balance; }
+.e h3 a { text-decoration: none; }
+.e h3 a:hover { text-decoration: underline; text-decoration-color: var(--violet); }
+.e p code { font-style: normal; background: none; padding: 0; }
+.e p { margin: 0; font-style: italic; color: var(--soft); }
+time { font: italic .85rem/1 var(--text); color: var(--soft); white-space: nowrap; margin-left: .3rem; }
+time a { text-decoration: none; }
+.old .e { margin-bottom: .5rem; }
+.old .e h3 { font-size: 1.28rem; }
+.old .lost { color: var(--soft); }
+
+/* ten print */
+[data-rows] svg { display: block; margin: 0 auto; overflow: visible; }
+[data-rows] path { fill: none; stroke: var(--violet); stroke-width: 1.2; stroke-linecap: round; }
+.loop { display: block; margin: 3.4rem 0 3rem; text-align: center; text-decoration: none; color: var(--soft); font: .74rem/1 var(--mono); }
+.loop span { display: block; margin-top: 1.1rem; }
+.end { margin: 3rem 0 0; }
+hr { border: 0; height: 13px; width: 117px; margin: 2.4rem auto; background: var(--violet);
+  --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='117' height='13' fill='none' stroke='%23000' stroke-width='1.2'%3E%3Cpath d='M0 13 13 0M13 0l13 13M26 13 39 0M39 13 52 0M52 0l13 13M65 0l13 13M78 13 91 0M91 0l13 13M104 13 117 0'/%3E%3C/svg%3E");
+  -webkit-mask: var(--m) center no-repeat; mask: var(--m) center no-repeat; }
+.post > hr:last-child { display: none; } /* every post already ends with one */
+
+/* a post */
+.meta .tags { margin: 0; font-size: 1em; }
+.meta { display: flex; justify-content: space-between; font: italic .9rem/1 var(--text); color: var(--soft); margin: .75rem 0 2.2rem; }
+.title.top { margin-top: 2.6rem; }
+.title { font: 400 2.5rem/1.15 var(--display); color: var(--strong); text-align: center; margin: 0 0 1.7rem; text-wrap: balance; }
+.by { font: italic .9rem/1 var(--text); color: var(--soft); text-align: center; margin: -1rem 0 2rem; }
+.sub { font: italic 1.12rem/1.4 var(--text); color: var(--soft); text-align: center; text-wrap: balance; margin: -1.2rem 0 2.1rem; }
+/* the first paragraph gets the big letter, unless it's a note or a picture */
+.post > h2 + :nth-child(1 of p:not(.note, :has(img))) { margin-top: 1.6rem; }
+.post > :nth-child(1 of p:not(.note, :has(img)))::first-letter { font: 400 2.5em/0 var(--display); color: var(--violet); margin-right: .03em; }
+.post { overflow-wrap: break-word; }
+.post p { margin-bottom: 1.15rem; }
+.post h2 { font: 400 1.65rem/1.25 var(--display); color: var(--strong); margin: 2.5rem 0 .9rem; }
+.post h2::before { content: "// "; color: var(--violet); }
+.post h3 { font: 400 1.32rem/1.3 var(--display); color: var(--strong); margin: 2rem 0 .7rem; }
+.post.fiction h3 { font: italic 1.12rem/1.3 var(--text); color: var(--soft); text-align: center; margin: 2.5rem 0 1.3rem; }
+.note { color: var(--soft); }
+.post img, .post video { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+figure { margin: 1.9rem 0; }
+figcaption { font: italic .88rem/1.5 var(--text); color: var(--soft); text-align: center; text-wrap: balance; margin-top: .6rem; }
+figcaption::before { content: "[\a0"; } figcaption::after { content: "\a0]"; }
+blockquote { margin: 1.6rem 0; padding: .1rem 0 .1rem 1.4rem; border-left: 1px solid var(--violet); }
+blockquote ul { padding-left: 1.1rem; margin: .4rem 0 1.15rem; }
+blockquote p:last-child { margin-bottom: 0; }
+code { font: .82em var(--mono); background: var(--wash); padding: .12em .32em; border-radius: 3px; }
+pre { font: .8rem/1.65 var(--mono); background: var(--wash); padding: 1rem 1.15rem; margin: 1.6rem 0; overflow-x: auto; }
+pre.wrap { white-space: pre-wrap; }
+pre code { font: inherit; background: none; padding: 0; }
+.video-embed { margin: 1.9rem 0; aspect-ratio: 16 / 9; background: var(--wash); }
+.video-embed iframe { display: block; width: 100%; height: 100%; border: 0; }
+.audio-embed { display: block; margin: 1.9rem 0; border: 0; border-radius: 12px; }
+.index ul { margin-bottom: 0; }
+.index p { margin-bottom: 0; }
+.plot { display: block; width: 100%; height: auto; }
+.plot path { fill: none; }
+.plot .axes { stroke: var(--hair); }
+.plot .guides path { stroke: var(--faint); }
+.plot .curve { stroke: var(--violet); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.plot circle { fill: var(--violet); stroke: var(--paper); stroke-width: 2; }
+.plot text { font: italic 15px var(--text); fill: var(--soft); }
+.post table { margin: 1.6rem 0; border-collapse: collapse; font-size: .92rem; line-height: 1.5; }
+.post th, .post td { padding: .42rem 1rem .42rem 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--faint); }
+.post > table { display: block; overflow-x: auto; } /* a wide one scrolls by itself, not the page */
+.post figure table { margin: 0 auto; font-size: 1em; font-variant-numeric: lining-nums tabular-nums; }
+.post figure th, .post figure td { padding: .42rem 1.5rem; text-align: right; }
+.post th { font-weight: 400; font-style: italic; color: var(--soft); border-color: var(--hair); }
+sup { font-size: .72em; line-height: 0; }
+sup a { text-decoration: none; }
+sup a:hover { text-decoration: underline; }
+.refs { margin: 2.4rem 0 0; padding: 0; list-style: none; counter-reset: ref; font-size: .9rem; line-height: 1.6; color: var(--soft); }
+.refs li { counter-increment: ref; margin-bottom: .45rem; padding-left: 2rem; text-indent: -2rem; overflow-wrap: anywhere; }
+.refs li::before { content: "[" counter(ref) "]"; display: inline-block; width: 2rem; text-indent: 0; }
+.refs li[data-mark]::before { content: "[" attr(data-mark) "]"; }
+.refs li:target, .footnotes li:target { color: var(--strong); }
+.footnotes { font-size: .9rem; line-height: 1.6; color: var(--soft); overflow-wrap: anywhere; }
+.footnotes ol { padding-left: 1.6rem; }
+.footnotes p { margin-bottom: .45rem; }
+.reversefootnote { text-decoration: none; }
+
+/* the Game of Life: 90 characters across, whatever the width */
+.life { container-type: inline-size; }
+.life button { display: block; width: 100%; padding: 1.5cqw 0; border: 0; background: var(--wash); color: var(--violet); font: 1.72cqw/.82 var(--mono); text-align: center; cursor: pointer; }
+.source { display: block; white-space: pre; overflow-x: auto; margin: 2.4rem 0 0; padding: 0 1.15rem; background: var(--wash); font: .8rem/1.65 var(--mono); }
+
+.foot { margin-top: 3.4rem; padding-top: .9rem; border-top: 1px solid var(--hair); text-align: center; font: italic .88rem/1.6 var(--text); color: var(--soft); }
+
+/* the monitor: screen, then the program and the RUN key built into the case */
+.crt-monitor { width: min(460px, 100%); margin: 2.6rem auto 1.4rem; background: #c8bfa8; border-radius: 16px 16px 12px 12px; padding: 3.2% 3.2% 2.4%; box-shadow: 0 6px 22px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.35); }
+.crt-large { width: 100%; margin: 0; }
+.crt-bezel { background: #3a3430; border-radius: 10px; padding: 2.4%; }
+.crt-screen { position: relative; aspect-ratio: 1.5; background: #2b2742; border-radius: 10px; overflow: hidden; }
+.crt-screen canvas { position: absolute; top: 50%; left: 50%; width: 92%; height: auto; aspect-ratio: 40 / 25; transform: translate(-50%, -50%); }
+.crt-screen::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, transparent 0 2px, rgba(0,0,0,.08) 2px 4px), radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,.3) 100%); }
+#c64-input { display: block; width: 100%; max-height: 24rem; resize: none; margin: 12px 0 10px; padding: .6rem .8rem; font: 16px/1.5 var(--mono); text-transform: uppercase; color: #b3a8ee; caret-color: #fff; background: #1c1a28; border: 0; border-radius: 6px; box-shadow: inset 0 2px 5px rgba(0,0,0,.5), 0 1px 0 rgba(255,255,255,.35); outline: none; }
+#c64-input:focus { outline: 2px solid #6c5eb5; }
+.crt-controls { display: flex; align-items: center; justify-content: space-between; }
+.crt-badge { font: 500 10px/1.4 var(--mono); color: #6d6454; text-align: right; letter-spacing: .08em; }
+#c64-run { font: 500 13px/1 var(--mono); letter-spacing: .06em; color: #f3ead6; background: #4b4038; border: 0; border-radius: 5px; padding: .65rem 1.1rem; box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 3px 0 #2b231d; cursor: pointer; }
+#c64-run:hover { background: #5a4d43; }
+#c64-run:active { transform: translateY(2px); box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 1px 0 #2b231d; }
+#c64-run:focus-visible { outline: 2px solid #6c5eb5; outline-offset: 2px; }
+.c { text-align: center; }
+
+@media (max-width: 740px) {
+  main { padding: 1.5rem 1.25rem 3rem; }
 }
-
-main,
-article,
-.markdown-body {
-  width: min(680px, 100%);
-  margin: 0 auto;
-  padding: 0;
-}
-
-h1,
-h2,
-h3,
-h4 {
-  font-family: "IBM Plex Mono", monospace;
-  color: var(--heading);
-  letter-spacing: -0.01em;
-  line-height: 1.3;
-  margin-top: 2rem;
-  margin-bottom: 0.75rem;
-  font-weight: 500;
-}
-
-h1 {
-  font-size: 1.6rem;
-  border-bottom: 2px solid var(--border);
-  padding-bottom: 0.75rem;
-}
-
-h2 {
-  font-size: 1.3rem;
-}
-
-h3,
-h4 {
-  font-size: 1.1rem;
-}
-
-p,
-ul,
-ol,
-blockquote {
-  margin-top: 1.2rem;
-  margin-bottom: 0;
-}
-
-a {
-  color: var(--accent);
-  text-decoration: none;
-  position: relative;
-  padding-bottom: 1px;
-  transition: color 150ms ease;
-}
-
-a::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1px;
-  background: var(--accent);
-  opacity: 0.4;
-  transition: opacity 120ms ease, background 120ms ease;
-}
-
-a:hover,
-a:focus-visible {
-  color: var(--accent-hover);
-}
-
-a:hover::after,
-a:focus-visible::after {
-  opacity: 1;
-  background: var(--accent-hover);
-}
-
-blockquote {
-  border-left: 3px solid var(--border);
-  padding-left: 1.25rem;
-  color: var(--muted);
-  font-style: italic;
-}
-
-hr {
-  margin: 3rem 0;
-  border: none;
-  border-top: 2px dashed var(--border);
-}
-
-code {
-  display: inline-block;
-  background: var(--code-bg);
-  border: 1px solid var(--border);
-  padding: 0.1rem 0.4rem;
-  border-radius: 3px;
-  font-size: 0.9em;
-  font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
-  color: var(--text);
-}
-
-pre {
-  font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
-  font-size: 15px;
-  line-height: 1.5;
-  background: var(--code-bg);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 1rem;
-  overflow-x: auto;
-  color: var(--text);
-}
-
-pre code {
-  display: block;
-  background: none;
-  border: none;
-  padding: 0;
-  font-family: inherit;
-  font-size: inherit;
-  line-height: inherit;
-}
-
-.back-link {
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 0.85em;
-  margin: 0 0 -0.5rem;
-}
-
-.markdown-body > :first-child {
-  margin-top: 0;
-}
-
-.markdown-body > :last-child {
-  margin-bottom: 0;
-}
-
-.markdown-body img {
-  display: block;
-  max-width: 100%;
-  width: 100%;
-  height: auto;
-  margin: 2rem auto;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-}
-
-.video-embed {
-  margin: 2rem 0;
-  position: relative;
-  padding-bottom: 56.25%;
-  height: 0;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-}
-
-.video-embed iframe {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-
-/* C64 header above monitor */
-.c64-header {
-  text-align: center;
-  margin: 0 auto 1rem;
-  max-width: 360px;
-}
-
-.c64-boot-text {
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 0.85rem;
-  line-height: 1.5;
-  color: var(--muted);
-}
-
-.c64-link {
-  color: var(--accent);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 2px;
-}
-
-.c64-link::after {
-  display: none;
-}
-
-.c64-link:hover {
-  color: var(--accent-hover);
-}
-
-.c64-program {
-  text-align: left;
-  margin-top: 0.5rem;
-}
-
-.c64-ready {
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 0.85rem;
-  color: var(--muted);
-}
-
-#c64-input {
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 0.85rem;
-  color: var(--muted);
-  outline: none;
-  cursor: text;
-  line-height: 1.5;
-}
-
-.c64-hint {
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 0.85rem;
-  color: var(--muted);
-  cursor: pointer;
-  user-select: none;
-}
-
-.c64-hint:hover {
-  color: var(--accent);
-}
-
-/* CRT monitor widget — Commodore 1702 style */
-.crt-monitor {
-  width: 360px;
-  margin: 0 auto 2.5rem;
-  background: #c8bfa8;
-  border-radius: 10px 10px 8px 8px;
-  padding: 14px 14px 10px;
-  box-shadow:
-    0 4px 16px rgba(0, 0, 0, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.08);
-}
-
-.crt-bezel {
-  background: #3a3430;
-  border-radius: 6px;
-  padding: 10px;
-}
-
-.crt-screen {
-  position: relative;
-  width: 100%;
-  height: 240px;
-  background: #1c1a28;
-  border-radius: 4px;
-  overflow: hidden;
-}
-
-.crt-screen canvas {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-}
-
-/* CRT vignette — scoped to widget */
-.crt-screen::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    ellipse at center,
-    transparent 60%,
-    rgba(0, 0, 0, 0.3) 100%
-  );
-  pointer-events: none;
-  border-radius: 4px;
-  z-index: 2;
-}
-
-/* Scanlines — scoped to widget */
-.crt-screen::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent,
-    transparent 2px,
-    rgba(0, 0, 0, 0.08) 2px,
-    rgba(0, 0, 0, 0.08) 4px
-  );
-  pointer-events: none;
-  border-radius: 4px;
-  z-index: 3;
-}
-
-.crt-badge {
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 8px;
-  font-weight: 500;
-  color: #7a7060;
-  text-align: right;
-  margin-top: 6px;
-  line-height: 1.4;
-  letter-spacing: 0.08em;
-}
-
-#c64-output {
-  text-align: left;
-  white-space: pre-wrap;
-  word-break: break-all;
-}
-
-::selection {
-  background: var(--accent);
-  color: #fff;
+@media (max-width: 480px) {
+  body { font-size: 16px; }
+  .mast nav { font-size: 1.5rem; }
+  .small nav { font-size: 1.3rem; }
+  .title { font-size: 2.1rem; }
+  .plot text { font-size: 25px; }
 }

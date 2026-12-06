@@ -1,13 +1,13 @@
 ---
-layout: default
+layout: post
 title: "Old Things That Look Like Agents"
+date: 2026-02-16
+genres: [essay, AI]
+blurb: "Mechanical Turk, VPS Hosts and Cloud IAM each hint at the infrastructure we need."
 ---
 
-# Old Things That Look Like Agents 
-
-#### [usize](https://github.com/usize) Feb 2026
-
 *Adapted from a talk for a [CNCF meetup](https://community.cncf.io/events/details/cncf-cloud-native-vancouver-presents-2026-februray-cloud-native-vancouver/) in Vancouver, BC in February 2026.*
+{: .note}
 
 ---
 

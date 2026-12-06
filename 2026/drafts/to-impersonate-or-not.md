@@ -1,11 +1,12 @@
 ---
-layout: default
+layout: post
 title: "To impersonate, or not to impersonate?"
+date: 2026-01-20
+when: January 2026, unfinished
+genres: [AI]
+blurb: "Some quick heuristics to help decide if setting up the infrastructure to handle ‘On Behalf Of’ is overkill."
+draft: true
 ---
-
-# To impersonate, or not to impersonate?  
-
-#### [usize](https://github.com/usize) Jan 2026
 
 Right now, it seems we're in the pre-alpha stage of the coming '[internet of agents](https://arxiv.org/abs/2505.07176)'. It's an exciting time, because in terms of implementation details:
 

@@ -1,11 +1,10 @@
 ---
-layout: default
-title: 'What Makes Agents "Different"?'
+layout: post
+title: "What Makes Agents \"Different\"?"
+date: 2025-10-31
+genres: [essay, AI]
+blurb: "How “Agents” differ from other software systems, and what that means for platform operators."
 ---
-
-# What Makes Agents "Different"?
-
-#### [usize](https://github.com/usize) Oct 2025
 
 As the well-beloved blog of Simon Willison [pointed out](https://simonwillison.net/2025/Sep/18/agents/), coming up with a definition for agents has been tricky.
 

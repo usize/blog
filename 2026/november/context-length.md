@@ -1,11 +1,10 @@
 ---
-layout: default
+layout: post
 title: "Context Length"
+date: 2026-11-01
+genres: [fiction, AI]
+blurb: "What would it be like to remember the way an LLM does?"
 ---
-
-# Context Length
-
-#### [usize](https://github.com/usize) November 2026
 
 ### December 24, 2028
 

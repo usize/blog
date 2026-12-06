@@ -1,12 +1,10 @@
 ---
-layout: default
+layout: post
 title: "The LLM is the Horse"
+subtitle: "...and the regex is the wheelbarrow."
+date: 2026-03-31
+genres: [essay, AI]
 ---
-
-# The LLM is the Horse
-### ...and the regex is the wheelbarrow.
-
-#### [usize](https://github.com/usize) March 2026
 
 When the [Claude Code source was leaked](https://github.com/chatgptprojects/claude-code/blob/642c7f944bbe5f7e57c05d756ab7fa7c9c5035cc/src/utils/userPromptKeywords.ts#L8), one detail that caught people's attention was the use of regular expressions for basic sentiment detection. A function called `matchesNegativeKeyword` uses a regex to track when people curse at Claude more or less, haha. Someone on Hacker News said:
 

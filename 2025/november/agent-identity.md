@@ -1,11 +1,11 @@
 ---
-layout: default
+layout: post
 title: "Handing Your Phone to a Stranger"
+subtitle: "Why Agents Need Their Own Identity"
+date: 2025-11-07
+genres: [essay, AI]
+blurb: "Why agents need their own identity. (Plus a shoggoth with a smiley face)."
 ---
-
-# Handing Your Phone to a Stranger, Why Agents Need Their Own Identity  
-
-#### [usize](https://github.com/usize) Oct 2025
 
 In a lot of conversations, I see [MCP](https://modelcontextprotocol.io/docs/getting-started/intro) and [A2A](https://a2aprotocol.ai/) positioned as competitors. 
 

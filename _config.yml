@@ -1,2 +1,5 @@
-title: usize blog
+title: '(turtles = () => "🐢" && turtles())()'
+description: What the internet needs, is another weblog.
+author: Morgan Foster
 permalink: /:path.md
+exclude: [Gemfile, Gemfile.lock, Makefile, README.md]

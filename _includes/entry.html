@@ -1,0 +1,8 @@
+{%- comment -%} One line of the homepage. `post` is a page, or an entry of _data/lost.yml, which has no url. {%- endcomment -%}
+{%- capture title -%}{% if post.url %}<a href="{{ post.url | relative_url }}">{{ post.title | smartify }}</a>{% else %}{{ post.title | smartify }}{% endif %}{%- endcapture -%}
+{%- assign blurb = post.blurb | default: post.subtitle -%}
+<article class="e{% for g in post.genres %} {{ g }}{% endfor %}"><h3{% unless post.url %} class="lost"{% endunless %}>
+{%- if post.abandoned -%}<s>{{ title }}</s>
+{%- else -%}{{ title }} <time datetime="{{ post.date | date: '%Y-%m' }}">{{ post.date | date: '%b' }}</time>{% include genres.html %}
+{%- endif -%}</h3>
+{%- if blurb -%}<p>{{ blurb | smartify }}</p>{%- endif -%}</article>

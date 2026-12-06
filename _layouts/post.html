@@ -1,0 +1,26 @@
+---
+layout: default
+---
+{%- assign post = page -%}
+{%- assign posts = site.pages | where_exp: "p", "p.date" | where_exp: "p", "p.draft == nil" | sort_natural: "date" -%}
+{%- assign here = false -%}
+{%- for p in posts -%}
+  {%- if here -%}{%- assign newer = p -%}{%- break -%}{%- endif -%}
+  {%- if p.url == page.url -%}{%- assign here = true -%}{%- else -%}{%- assign older = p -%}{%- endif -%}
+{%- endfor -%}
+<div class="meta"><span>{% include genres.html %}</span><span>
+{%- if here and older -%}<a href="{{ older.url | relative_url }}" title="{{ older.title | smartify | escape_once }}">prev</a>{%- endif -%}
+{%- if older and newer %} | {% endif -%}
+{%- if newer -%}<a href="{{ newer.url | relative_url }}" title="{{ newer.title | smartify | escape_once }}">next</a>{%- endif -%}
+</span></div>
+<h1 class="title">{{ page.title | smartify }}</h1>
+{% if page.subtitle %}<p class="sub">{{ page.subtitle | smartify }}</p>
+{% endif -%}
+<p class="by">{{ page.author | default: site.author }}, {% if page.when %}{{ page.when }}{% else %}{{ page.date | date: "%B %-d, %Y" }}{% endif %}</p>
+<article class="post{% for g in page.genres %} {{ g }}{% endfor %}">
+{{ content }}
+</article>
+<div class="end" data-rows="1" data-cols="9" data-cell="13"></div>
+{%- if page.foot %}
+<p class="foot">{{ page.foot | smartify }}</p>
+{%- endif -%}

@@ -1,12 +1,10 @@
 ---
-layout: default
+layout: post
 title: "Claude Stole the HR Docs"
+subtitle: "until it couldn't anymore..."
+date: 2026-04-05
+genres: [AI]
 ---
-
-# Claude Stole the HR Docs
-### until it couldn't anymore... 
-
-#### [usize](https://github.com/usize) April 2026
 
 I've [written before](../../2025/november/agent-identity.md) about why agents should never assume a user's identity via direct impersonation.
 

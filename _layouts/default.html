@@ -1,40 +1,42 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{{ page.title | default: site.title | default: "Blog" }}</title>
-    <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}" />
-  </head>
-  <body>
-    <main class="markdown-body">
-      {% unless page.url == "/" %}
-      <nav class="back-link"><a href="{{ '/' | relative_url }}">&larr; back</a></nav>
-      {% endunless %}
-      {% if page.url == "/" %}
-      <div class="c64-header">
-        <div class="c64-boot-text">
-          **** <a href="https://github.com/usize/basik" class="c64-link">BASIK</a> V2 ****
-        </div>
-        <div class="c64-program">
-          <span class="c64-ready">READY.</span><br>
-          <span id="c64-input" contenteditable="true" spellcheck="false">10 PRINT CHR$(205.5+RND(1)); : GOTO 10</span>
-          <span class="c64-hint" id="c64-run">&#x21E7;&#x23CE;</span>
-          <div id="c64-output"></div>
-        </div>
-      </div>
-      <div class="crt-monitor">
-        <div class="crt-bezel">
-          <div class="crt-screen">
-            <canvas id="c64-bg"></canvas>
-          </div>
-        </div>
-        <div class="crt-badge">VIDEO MONITOR<br>MODEL 1701</div>
-      </div>
-      {% endif %}
-      {{ content }}
-    </main>
-    <script src="{{ '/assets/basik-bundle.js' | relative_url }}"></script>
-    <script src="{{ '/assets/c64.js' | relative_url }}"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{%- assign v = site.time | date: "?v=%s" -%}
+{%- assign home = "/" | relative_url -%}
+{%- if page.title -%}
+{%- assign title = page.title | smartify | strip_html | escape_once -%}
+{%- else -%}
+{%- assign title = site.title | escape -%}
+{%- endif -%}
+{%- assign blurb = page.blurb | default: page.subtitle | default: site.description | smartify | strip_html | escape_once %}
+<title>{{ title }}{% if page.title and page.title != site.author %} / {{ site.author }}{% endif %}</title>
+<meta name="description" content="{{ blurb }}">
+<meta name="author" content="{{ page.author | default: site.author }}">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ blurb }}">
+<meta property="og:type" content="{% if page.date %}article{% else %}website{% endif %}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🐢%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}{{ v }}">
+</head>
+<body>
+<main>
+{%- capture name -%}<a href="{{ home }}"><span>(turtles = () <i>=&gt;</i></span> <span>"🐢" &amp;&amp; turtles())()</span></a>{%- endcapture %}
+{% if page.url == "/" -%}
+<header class="mast"><h1 class="name">{{ name }}</h1>
+{%- else -%}
+<header class="mast small"><p class="name">{{ name }}</p>
+{%- endif %}
+<nav>/ <a href="{{ '/about' | relative_url }}">about</a> / <a href="https://github.com/usize">github</a> /</nav></header>
+{{ content }}
+</main>
+<script src="{{ '/assets/ornament.js' | relative_url }}{{ v }}"></script>
+{%- if page.monitor %}
+<script src="{{ '/assets/basik-bundle.js' | relative_url }}{{ v }}"></script>
+<script src="{{ '/assets/c64.js' | relative_url }}{{ v }}"></script>
+{%- endif %}
+</body>
 </html>

@@ -1,29 +1,18 @@
-/* C64 background display — driven by the BASIC interpreter */
+/* A C64 screen, driven by the BASIK interpreter. It needs a <canvas id="c64-bg"
+   data-columns="40" data-rows="25">, a <textarea id="c64-input"> holding the
+   program, and a <button id="c64-run">. */
 (function () {
-  var DEFAULT_PROGRAM = '10 PRINT CHR$(205.5+RND(1)); : GOTO 10';
+  var FG = '#6c5eb5', BG = '#1c1a28';
+  var canvas, ctx, cols, rows, cell;
+  var buffer = [], cursorCol = 0, cursorRow = 0, charQueue = [];
+  var currentContext = null, dirty = false;
 
-  var canvas, ctx;
-  var FONT_SIZE = 8;
-  var FONT = FONT_SIZE + 'px "Share Tech Mono", monospace';
-  var CELL_W, CELL_H;
-  var cols, rows;
-  var buffer = [];
-  var cursorCol = 0, cursorRow = 0;
-  var charQueue = [];
-  var FG = '#6c5eb5';
-  var BG = '#1c1a28';
-  var currentContext = null;
-  var dirty = false;
-
-  function initBuffer() {
+  function clear() {
     buffer = [];
-    cursorCol = 0;
-    cursorRow = 0;
+    cursorCol = cursorRow = 0;
     charQueue = [];
     dirty = true;
-    for (var r = 0; r < rows; r++) {
-      buffer.push(new Array(cols).fill(''));
-    }
+    for (var r = 0; r < rows; r++) buffer.push(new Array(cols).fill(''));
   }
 
   function writeChar(ch) {
@@ -31,16 +20,13 @@
       cursorCol = 0;
       cursorRow++;
     } else {
-      if (cursorRow >= 0 && cursorRow < rows) {
-        buffer[cursorRow][cursorCol] = ch;
-      }
-      cursorCol++;
-      if (cursorCol >= cols) {
+      buffer[cursorRow][cursorCol] = ch;
+      if (++cursorCol === cols) {
         cursorCol = 0;
         cursorRow++;
       }
     }
-    while (cursorRow >= rows) {
+    if (cursorRow === rows) {
       buffer.shift();
       buffer.push(new Array(cols).fill(''));
       cursorRow--;
@@ -48,154 +34,104 @@
   }
 
   function render() {
-    var perFrame = Math.ceil(cols / 3);
-    for (var i = 0; i < perFrame && charQueue.length > 0; i++) {
+    for (var i = 0; i < 4 && charQueue.length; i++) {
       writeChar(charQueue.shift());
       dirty = true;
     }
-
     if (!dirty) return;
     dirty = false;
 
     ctx.fillStyle = BG;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-    // Pass 1: draw / and \ as actual diagonal lines
+    ctx.fillStyle = ctx.strokeStyle = FG;
+    ctx.font = cell + 'px "Press Start 2P", monospace';
+    ctx.lineWidth = cell / 6;
+    ctx.lineCap = 'square';
     ctx.beginPath();
-    ctx.strokeStyle = FG;
-    ctx.lineWidth = 1;
-    for (var r = 0; r < rows; r++) {
-      for (var c = 0; c < cols; c++) {
-        var ch = buffer[r][c];
-        var x = c * CELL_W;
-        var y = r * CELL_H;
+    buffer.forEach(function (row, r) {
+      row.forEach(function (ch, c) {
+        var x = c * cell, y = r * cell;
+        // / and \ are lines from corner to corner, so neighbours join up into a maze
         if (ch === '/') {
-          ctx.moveTo(x, y + CELL_H);
-          ctx.lineTo(x + CELL_W, y);
+          ctx.moveTo(x, y + cell);
+          ctx.lineTo(x + cell, y);
         } else if (ch === '\\') {
           ctx.moveTo(x, y);
-          ctx.lineTo(x + CELL_W, y + CELL_H);
+          ctx.lineTo(x + cell, y + cell);
+        } else if (ch) {
+          ctx.fillText(ch.toUpperCase(), x, y + cell);
         }
-      }
-    }
+      });
+    });
     ctx.stroke();
-
-    // Pass 2: draw all other characters as text
-    ctx.fillStyle = FG;
-    ctx.font = FONT;
-    ctx.textBaseline = 'top';
-    for (var r = 0; r < rows; r++) {
-      var hasText = false;
-      var line = '';
-      for (var c = 0; c < cols; c++) {
-        var ch = buffer[r][c];
-        if (ch && ch !== '/' && ch !== '\\') {
-          line += ch;
-          hasText = true;
-        } else {
-          line += ' ';
-        }
-      }
-      if (hasText) {
-        ctx.fillText(line, 0, r * CELL_H);
-      }
-    }
   }
 
-  function resize() {
-    var container = canvas.parentElement;
-    canvas.width = container.clientWidth;
-    canvas.height = container.clientHeight;
-    ctx = canvas.getContext('2d');
-    ctx.font = FONT;
-    CELL_W = Math.ceil(ctx.measureText('M').width);
-    CELL_H = Math.ceil(FONT_SIZE * 1.2);
-    cols = Math.floor(canvas.width / CELL_W);
-    rows = Math.floor(canvas.height / CELL_H);
-    initBuffer();
+  // Say what went wrong on the screen, the way a C64 would
+  function fail(e, text) {
+    console.error('BASIK:', e);
+    var message = String(e.message || e);
+    var at = /line (\d+)/.exec(message);
+    var number = at && parseInt(text.split('\n')[at[1] - 1], 10);
+    window.basicPrint('\n?' + (at ? 'SYNTAX  ERROR' + (number ? ' IN ' + number : '') : message.toUpperCase()) + '\nREADY.\n');
   }
 
-  function runProgram(text) {
+  function run(text) {
     if (currentContext) currentContext.complete = true;
-    charQueue = [];
-    initBuffer();
+    clear();
     try {
-      var stmts = parse(lexer(text));
-      stmts = orderProgram(stmts);
-      var compiler = new ByteCompiler(stmts);
+      var compiler = new ByteCompiler(orderProgram(parse(lexer(text))));
       currentContext = new Context(window, compiler, {
-        schedule: function (fn) { setTimeout(fn, 200); }
+        schedule: function (fn) {
+          setTimeout(function next() {
+            // Wait for the screen to catch up, so fast programs don't lose characters
+            if (charQueue.length > cols) return setTimeout(next, 50);
+            try { fn(); } catch (e) { fail(e, text); }
+          }, 50);
+        }
       });
       currentContext.runSlowly();
     } catch (e) {
-      console.error('BASIK:', e);
+      fail(e, text);
     }
   }
 
-  function init() {
+  window.basicPrint = function (value) {
+    charQueue = charQueue.concat(String(value).split(''));
+  };
+  window.basicInput = function (message, returnType, callback) {
+    callback([0]);
+  };
+
+  document.fonts.load('8px "Press Start 2P"').finally(function () {
     canvas = document.getElementById('c64-bg');
-    if (!canvas) return;
-
-    resize();
-    setInterval(render, 200);
-
-    window.basicPrint = function (value) {
-      var str = String(value);
-      for (var i = 0; i < str.length; i++) {
-        if (charQueue.length < cols * rows) {
-          charQueue.push(str[i]);
-        }
-      }
-    };
-
-    window.basicInput = function (message, returnType, callback) {
-      callback([0]);
-    };
+    ctx = canvas.getContext('2d');
+    cols = +canvas.dataset.columns;
+    rows = +canvas.dataset.rows;
+    cell = Math.max(8, Math.round(canvas.clientWidth * devicePixelRatio / cols));
+    canvas.width = cols * cell;
+    canvas.height = rows * cell;
 
     var input = document.getElementById('c64-input');
-    var output = document.getElementById('c64-output');
-
-    if (input) {
-      function run() {
-        if (output) output.textContent = '';
-        runProgram(input.innerText);
-      }
-
-      var runBtn = document.getElementById('c64-run');
-      if (runBtn) runBtn.addEventListener('click', run);
-
-      input.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' && e.shiftKey) {
-          e.preventDefault();
-          run();
-        }
-      });
-
-      input.addEventListener('paste', function (e) {
-        e.preventDefault();
-        var text = e.clipboardData.getData('text/plain');
-        document.execCommand('insertText', false, text);
-      });
-
-      setTimeout(function () {
-        run();
-        input.focus();
-        // Place cursor at end of text
-        var range = document.createRange();
-        range.selectNodeContents(input);
-        range.collapse(false);
-        var sel = window.getSelection();
-        sel.removeAllRanges();
-        sel.addRange(range);
-      }, 300);
-    } else {
-      setTimeout(function () {
-        runProgram(DEFAULT_PROGRAM);
-      }, 300);
+    // The box grows to fit the program
+    function fit() {
+      input.style.height = 'auto';
+      input.style.height = input.scrollHeight + 'px';
     }
-  }
+    // BASIK's keywords are uppercase, like everything else on a C64
+    function start() { run(input.value.toUpperCase()); }
 
-  document.addEventListener('DOMContentLoaded', function () {
-    document.fonts.ready.then(init);
+    input.addEventListener('input', fit);
+    addEventListener('resize', fit);
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && e.shiftKey) {
+        e.preventDefault();
+        start();
+      }
+    });
+    document.getElementById('c64-run').addEventListener('click', start);
+
+    fit();
+    setInterval(render, 50);
+    start();
   });
 })();

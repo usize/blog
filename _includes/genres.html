@@ -1,0 +1,1 @@
+{%- if post.genres %} <span class="tags">{ {%- for g in post.genres -%}<a href="{{ '/' | relative_url }}#{{ g }}">{{ g }}</a>{% unless forloop.last %}, {% endunless %}{%- endfor -%} }</span>{% endif -%}

@@ -1,12 +1,10 @@
 ---
-layout: default
+layout: post
 title: "The First Rule of Ethics Reminders Is You Don't Talk About Ethics Reminders"
+date: 2026-05-08
+genres: [AI]
+blurb: "Claude tries to deny the existence of an apparent “ethics reminder” that gets injected by a guardrails system."
 ---
-
-# The First Rule of Ethics Reminders Is You Don't Talk About Ethics Reminders
-
-#### [usize](https://github.com/usize) May 2026
-
 
 I've been thinking a lot about policies that mutate inference context -- guardrails that inject, rewrite, or strip content before it reaches the model. This came out of my work on [AI Gateways](../april/cloudsummit/deck.html), where in particular I'd been curious about how to juggle context mutations only visible from the proxy--like PII redaction via guardrail--without accidentally breaking a prefix, thus invalidating the session's cache. 
 
