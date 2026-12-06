@@ -18,7 +18,7 @@ blurb: The line under the title on the homepage.
 ---
 ```
 
-The homepage lists every page with a `date`, so there's nothing else to update.
+The homepage lists every page with a `date`, so there's nothing else to update. A post with `when` and no `date` is left off the list, like `2026/december/the-gap.md`, which opens from the BASIC program between 2025 and 2016.
 
 These are optional:
 

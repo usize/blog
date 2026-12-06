@@ -78,7 +78,7 @@ time a { text-decoration: none; }
 [data-rows] svg { display: block; margin: 0 auto; overflow: visible; }
 [data-rows] path { fill: none; stroke: var(--violet); stroke-width: 1.2; stroke-linecap: round; }
 .loop { display: block; margin: 3.4rem 0 3rem; text-align: center; text-decoration: none; color: var(--soft); font: .74rem/1 var(--mono); }
-.loop span { display: block; margin-top: 1.1rem; }
+.loop span { display: block; width: fit-content; margin: 1.4rem auto 0; text-align: left; line-height: 1.7; white-space: pre; }
 .end { margin: 3rem 0 0; }
 hr { border: 0; height: 13px; width: 117px; margin: 2.4rem auto; background: var(--violet);
   --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='117' height='13' fill='none' stroke='%23000' stroke-width='1.2'%3E%3Cpath d='M0 13 13 0M13 0l13 13M26 13 39 0M39 13 52 0M52 0l13 13M65 0l13 13M78 13 91 0M91 0l13 13M104 13 117 0'/%3E%3C/svg%3E");
