@@ -1,0 +1,12 @@
+---
+permalink: /sitemap.xml
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>{{ "/" | absolute_url }}</loc></url>
+<url><loc>{{ "/about" | absolute_url }}</loc></url>
+{%- assign posts = site.pages | where_exp: "p", "p.date" | where_exp: "p", "p.draft == nil" | sort_natural: "date" | reverse %}
+{%- for p in posts %}
+<url><loc>{{ p.url | absolute_url | xml_escape }}</loc></url>
+{%- endfor %}
+</urlset>
