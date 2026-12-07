@@ -38,3 +38,9 @@ The genres are fiction, poetry, essay, AI, computers and talks. A new one needs 
 ## Previewing
 
 `make serve`, then open <http://localhost:4000/blog/>.
+
+## License
+
+The text of my posts and poems is [CC BY 4.0](LICENSE): use it however you like, with credit to Morgan Foster and a link. That doesn't cover other people's words quoted in them, or the pictures, audio and video.
+
+The code, BASIK included, is [Apache 2.0](basik/LICENSE). The fonts have their own licenses in `assets/fonts`.
