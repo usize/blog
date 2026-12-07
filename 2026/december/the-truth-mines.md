@@ -19,6 +19,8 @@ There's a whole explainer [here](https://usize.github.io/truth-mines/docs/).
 
 Funny enough, finding the graph cost only about $50 at API prices, while checking it, writing the explainer and searching for additional problems cost [about 3x as much](https://github.com/usize/truth-mines/blob/main/COSTS.md).
 
+The striking thing here, is that it's seemingly possible to treat the API as a vending machine for novel maths where you slide in $50 and out comes some new knowledge. That's neato in graph theory but starts to become much heavier when you consider how it might apply to chemistry, biology or materials science. Really any applied field.
+
 **Update, December 7:** Dr. Comellas, who keeps the record table, came back quickly with a verification and added us to the table. To quote him:
 
 > This is a really nice result, as improving entries for graphs of relatively small order is particularly difficult. I have independently verified the graph and updated the table and the corresponding entry for (3,9).
